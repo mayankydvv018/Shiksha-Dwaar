@@ -1,77 +1,588 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shiksha Dwaar | Education Support Finder</title>
-<style>
-:root{--navy:#142b4a;--teal:#087f78;--saffron:#e9a23b;--cream:#fbf8f0;--ink:#203047;--muted:#64748b;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(120deg,var(--navy),#1b5264);color:white;padding:22px max(5vw,20px) 58px}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:auto}
-.brand{font-size:1.35rem;font-weight:800;letter-spacing:.2px}.brand span{color:#ffd18a}
-button,.btn{border:0;border-radius:999px;padding:10px 17px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
-.lang{background:white;color:var(--navy)}.hero{max-width:1100px;margin:48px auto 0}.eyebrow{color:#ffd18a;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:.78rem}
-h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;max-width:760px;margin:12px 0}.hero p{max-width:650px;color:#e3edf3;font-size:1.1rem}
-main{max-width:1100px;margin:-26px auto 50px;padding:0 18px}.panel{background:white;border-radius:22px;padding:26px;box-shadow:0 12px 35px #142b4a12;margin-bottom:22px}
-h2{color:var(--navy);margin:0 0 12px;font-size:1.55rem}.sub{color:var(--muted);margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-label{font-weight:700;display:block;margin-bottom:7px}select,input{width:100%;padding:12px;border:1px solid #d5dee8;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
-.primary{background:var(--teal);color:white;margin-top:18px}.result{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#eaf6f3;border-left:5px solid var(--teal)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}.card{border:1px solid #e2e8f0;border-radius:16px;padding:18px;background:#fff}.tag{display:inline-block;background:#fff2db;color:#79500c;border-radius:30px;padding:3px 10px;font-size:.78rem;font-weight:800}
-.card h3{margin:10px 0 5px;color:var(--navy)}.card p{color:var(--muted);margin:5px 0 12px}.card a{color:var(--teal);font-weight:800;text-decoration:none}
-.notice{background:#fff7e8;border-left:5px solid var(--saffron);padding:15px 18px;border-radius:12px;color:#684b1d}
-footer{text-align:center;padding:24px;color:var(--muted);font-size:.9rem}
-@media(max-width:600px){header{padding-bottom:48px}.hero{margin-top:35px}.panel{padding:20px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paath Marg | पाठ मार्ग — Student Scholarship & Scheme Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+  </style>
 </head>
-<body>
-<header>
-<nav><div class="brand">Shiksha <span>Dwaar</span></div><button class="lang" id="langBtn" onclick="toggleLang()">हिन्दी</button></nav>
-<section class="hero"><div class="eyebrow" data-en="Education information, made easier" data-hi="शिक्षा से जुड़ी जानकारी, अब आसान">Education information, made easier</div>
-<h1 data-en="Find the right education support." data-hi="शिक्षा के लिए सही सहायता खोजें।">Find the right education support.</h1>
-<p data-en="Explore education schemes and official portals. Answer a few simple questions to discover where you may find relevant information." data-hi="शिक्षा योजनाओं और सरकारी पोर्टल की जानकारी देखें। कुछ आसान सवालों के जवाब देकर संबंधित जानकारी खोजें।">Explore education schemes and official portals. Answer a few simple questions to discover where you may find relevant information.</p></section>
-</header>
-<main>
-<section class="panel">
-<h2 data-en="Education Support Finder" data-hi="शिक्षा सहायता खोजें">Education Support Finder</h2>
-<p class="sub" data-en="This short finder gives general starting points. It does not check or guarantee eligibility." data-hi="यह टूल केवल सामान्य जानकारी देता है। यह पात्रता की पुष्टि या गारंटी नहीं करता।">This short finder gives general starting points. It does not check or guarantee eligibility.</p>
-<div class="grid">
-<div><label for="level" data-en="Current education level" data-hi="वर्तमान शिक्षा स्तर">Current education level</label><select id="level"><option value="school">School (Class 1–12)</option><option value="college">College / University</option><option value="other">Other / Not currently studying</option></select></div>
-<div><label for="place" data-en="Where do you study/live?" data-hi="आप कहाँ पढ़ते/रहते हैं?">Where do you study/live?</label><select id="place"><option value="delhi">Delhi</option><option value="other">Other state / Not sure</option></select></div>
-<div><label for="need" data-en="What information are you looking for?" data-hi="आपको किस तरह की जानकारी चाहिए?">What information are you looking for?</label><select id="need"><option value="scholarship">Scholarships / financial support</option><option value="school">School-related support</option><option value="meals">Nutrition / school meals</option><option value="general">General education information</option></select></div>
-</div>
-<button class="primary" onclick="findSupport()" data-en="Show helpful starting points" data-hi="संबंधित जानकारी दिखाएँ">Show helpful starting points</button>
-<div class="result" id="result" aria-live="polite"></div>
-</section>
-<section class="panel"><h2 data-en="Useful schemes & official portals" data-hi="उपयोगी योजनाएँ और सरकारी पोर्टल">Useful schemes & official portals</h2>
-<p class="sub" data-en="Use official websites to confirm current application dates, rules and eligibility." data-hi="आवेदन की तारीख, नियम और पात्रता की पुष्टि आधिकारिक वेबसाइट पर करें।">Use official websites to confirm current application dates, rules and eligibility.</p>
-<div class="cards">
-<article class="card"><span class="tag">School</span><h3>National Means-cum-Merit Scholarship (NMMS)</h3><p data-en="Information about a scholarship pathway for eligible students at the school level." data-hi="स्कूल स्तर के पात्र विद्यार्थियों के लिए छात्रवृत्ति संबंधी जानकारी।">Information about a scholarship pathway for eligible students at the school level.</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal ↗</a></article>
-<article class="card"><span class="tag">School</span><h3>Delhi Education Department</h3><p data-en="Check official Delhi school notices and student-support information." data-hi="दिल्ली के स्कूलों की आधिकारिक सूचनाएँ और विद्यार्थी सहायता जानकारी देखें।">Check official Delhi school notices and student-support information.</p><a href="https://www.edudel.nic.in/" target="_blank" rel="noopener">Visit portal ↗</a></article>
-<article class="card"><span class="tag">School / College</span><h3>National Scholarship Portal</h3><p data-en="A government portal listing scholarship schemes and application services." data-hi="छात्रवृत्ति योजनाओं और आवेदन सेवाओं के लिए सरकारी पोर्टल।">A government portal listing scholarship schemes and application services.</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">Visit portal ↗</a></article>
-<article class="card"><span class="tag">Delhi</span><h3>Delhi e-District</h3><p data-en="Official Delhi government services and certificate-related information." data-hi="दिल्ली सरकार की सेवाओं और प्रमाणपत्र संबंधी जानकारी के लिए।">Official Delhi government services and certificate-related information.</p><a href="https://edistrict.delhigovt.nic.in/" target="_blank" rel="noopener">Visit portal ↗</a></article>
-<article class="card"><span class="tag">Nutrition</span><h3>PM POSHAN</h3><p data-en="Official information about the school meal programme." data-hi="स्कूल भोजन कार्यक्रम की आधिकारिक जानकारी।">Official information about the school meal programme.</p><a href="https://pmposhan.education.gov.in/" target="_blank" rel="noopener">Visit portal ↗</a></article>
-<article class="card"><span class="tag">Higher education</span><h3>PM-USP Central Sector Scheme</h3><p data-en="Check the official scholarship portal for current higher-education scholarship notices." data-hi="उच्च शिक्षा छात्रवृत्ति की वर्तमान सूचनाओं के लिए आधिकारिक पोर्टल देखें।">Check the official scholarship portal for current higher-education scholarship notices.</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal ↗</a></article>
-</div></section>
-<div class="notice"><strong data-en="Important note" data-hi="महत्वपूर्ण सूचना">Important note</strong><br><span data-en="Shiksha Dwaar is an independent student-created information project. It is not affiliated with or endorsed by any government department. Scheme details can change. Always verify eligibility, documents, deadlines and application steps on the linked official portal. Never share Aadhaar numbers, OTPs, passwords or personal documents through this website." data-hi="Shiksha Dwaar विद्यार्थियों द्वारा बनाया गया एक स्वतंत्र सूचना प्रोजेक्ट है। यह किसी सरकारी विभाग से जुड़ा या अनुमोदित नहीं है। योजनाओं की जानकारी बदल सकती है। पात्रता, दस्तावेज़, अंतिम तिथि और आवेदन प्रक्रिया आधिकारिक पोर्टल पर ही जाँचें। इस वेबसाइट पर आधार नंबर, OTP, पासवर्ड या निजी दस्तावेज़ साझा न करें।">Shiksha Dwaar is an independent student-created information project. It is not affiliated with or endorsed by any government department. Scheme details can change. Always verify eligibility, documents, deadlines and application steps on the linked official portal. Never share Aadhaar numbers, OTPs, passwords or personal documents through this website.</span></div>
-</main>
-<footer>Shiksha Dwaar · An independent education-information initiative</footer>
-<script>
-let hindi=false;
-function toggleLang(){hindi=!hindi;document.documentElement.lang=hindi?'hi':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[hindi?'hi':'en']);document.getElementById('langBtn').textContent=hindi?'English':'हिन्दी';}
-function findSupport(){
- const level=document.getElementById('level').value, place=document.getElementById('place').value, need=document.getElementById('need').value;
- let links=[];
- if(need==='meals'||need==='school') links.push(['PM POSHAN','https://pmposhan.education.gov.in/']);
- if(need==='scholarship'||level==='college'||level==='school') links.push(['National Scholarship Portal','https://scholarships.gov.in/']);
- if(place==='delhi') links.push(['Delhi Education Department','https://www.edudel.nic.in/']);
- if(place==='delhi') links.push(['Delhi e-District','https://edistrict.delhigovt.nic.in/']);
- if(!links.length) links.push(['Ministry of Education','https://www.education.gov.in/']);
- const intro=hindi?'आपके जवाबों के आधार पर इन आधिकारिक पोर्टल से शुरुआत करें:':'Based on your answers, these official portals are useful starting points:';
- const caution=hindi?' आवेदन से पहले नवीनतम नियम और पात्रता जाँचें।':' Check the latest rules and eligibility before applying.';
- document.getElementById('result').style.display='block';
- document.getElementById('result').innerHTML='<strong>'+intro+'</strong><ul>'+links.map(x=>'<li><a target="_blank" rel="noopener" href="'+x[1]+'">'+x[0]+' ↗</a></li>').join('')+'</ul>'+caution;
-}
-</script>
-</body></html>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Top Trust & Safety Banner -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 text-center border-b border-slate-800">
+    <span class="inline-flex items-center gap-1.5 font-medium" data-en="Independent Student Outreach Initiative • Zero Personal Data Collected • Always Verify on Official .gov.in Portals" data-hi="स्वतंत्र छात्र पहल • कोई व्यक्तिगत डेटा एकत्र नहीं किया जाता • हमेशा आधिकारिक .gov.in पोर्टल पर जांच करें">
+      Independent Student Outreach Initiative • Zero Personal Data Collected • Always Verify on Official .gov.in Portals
+    </span>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          P
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 text-lg tracking-tight block leading-none" data-en="Paath Marg" data-hi="पाठ मार्ग">Paath Marg</span>
+          <span class="text-[11px] font-medium text-slate-500 block mt-0.5" data-en="Education & Scheme Guide" data-hi="शिक्षा और योजना मार्गदर्शिका">Education & Scheme Guide</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-600">
+        <a href="#home" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition" data-en="Home" data-hi="होम">Home</a>
+        <a href="#find-support" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition" data-en="Find Support" data-hi="सहायता खोजें">Find Support</a>
+        <a href="#scholarships" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition" data-en="Scholarships" data-hi="छात्रवृत्तियां">Scholarships</a>
+        <a href="#education-guide" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition" data-en="Education Guide" data-hi="आवेदन गाइड">Education Guide</a>
+        <a href="#parents-corner" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition" data-en="Parent's Corner" data-hi="अभिभावक कोना">Parent's Corner</a>
+        <a href="#faqs" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition" data-en="FAQs" data-hi="सवाल-जवाब">FAQs</a>
+      </nav>
+
+      <!-- Language Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 shadow-sm transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="langLabel">हिंदी में देखें</span>
+        </button>
+        <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold">
+      <a href="#home" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100" data-en="Home" data-hi="होम">Home</a>
+      <a href="#find-support" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100" data-en="Find Support" data-hi="सहायता खोजें">Find Support</a>
+      <a href="#scholarships" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100" data-en="Scholarships" data-hi="छात्रवृत्तियां">Scholarships</a>
+      <a href="#education-guide" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100" data-en="Education Guide" data-hi="आवेदन गाइड">Education Guide</a>
+      <a href="#parents-corner" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100" data-en="Parent's Corner" data-hi="अभिभावक कोना">Parent's Corner</a>
+      <a href="#faqs" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100" data-en="FAQs" data-hi="सवाल-जवाब">FAQs</a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HOME -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-amber-50/70 via-white to-slate-50 pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-5">
+          <span>✦</span>
+          <span data-en="Free Information Bridge for Students & Families" data-hi="छात्रों और परिवारों के लिए निःशुल्क जानकारी मंच">Free Information Bridge for Students & Families</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]" data-en="Right Information at the Right Time Can Fund Your Entire Education." data-hi="सही समय पर सही जानकारी आपकी पूरी पढ़ाई का खर्च उठा सकती है।">
+          Right Information at the Right Time Can Fund Your Entire Education.
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed" data-en="Paath Marg helps school and college students discover verified government scholarships, fee-waiver schemes, and free learning portals—explained simply without middlemen or fees." data-hi="पाठ मार्ग स्कूल और कॉलेज के छात्रों को सरकारी छात्रवृत्ति, फीस माफी योजनाओं और निःशुल्क पढ़ाई पोर्टल्स की आसान जानकारी देता है—बिना किसी बिचौलिए या शुल्क के।">
+          Paath Marg helps school and college students discover verified government scholarships, fee-waiver schemes, and free learning portals—explained simply without middlemen or fees.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#find-support" class="px-5 py-3 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition shadow-sm" data-en="Check Eligible Schemes →" data-hi="अपनी योग्य योजनाएं देखें →">
+            Check Eligible Schemes →
+          </a>
+          <a href="#scholarships" class="px-5 py-3 rounded-xl bg-white text-slate-800 border border-slate-300 font-bold text-sm hover:bg-slate-50 transition" data-en="Browse All Scholarships" data-hi="सभी छात्रवृत्तियां देखें">
+            Browse All Scholarships
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Value Cards -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+          <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mb-3">1</div>
+          <h3 class="font-bold text-slate-900 text-sm" data-en="100% Direct Official Links" data-hi="100% सीधे आधिकारिक लिंक">100% Direct Official Links</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-en="Every scheme links straight to official government portals like scholarships.gov.in." data-hi="हर योजना सीधे scholarships.gov.in जैसे आधिकारिक सरकारी पोर्टल से जुड़ी है।">Every scheme links straight to official government portals like scholarships.gov.in.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+          <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-3">2</div>
+          <h3 class="font-bold text-slate-900 text-sm" data-en="Zero Data Collection" data-hi="कोई डेटा संग्रह नहीं">Zero Data Collection</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-en="We never ask for your Aadhaar, phone number, bank details, or login." data-hi="हम कभी भी आपका आधार, फोन नंबर, बैंक विवरण या लॉगिन नहीं मांगते।">We never ask for your Aadhaar, phone number, bank details, or login.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+          <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold mb-3">3</div>
+          <h3 class="font-bold text-slate-900 text-sm" data-en="Document Checklists Ready" data-hi="दस्तावेज़ चेकलिस्ट तैयार">Document Checklists Ready</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-en="Know the exact certificates needed before visiting a cyber cafe or school office." data-hi="साइबर कैफे या स्कूल जाने से पहले जानें कि कौन से प्रमाण पत्र चाहिए।">Know the exact certificates needed before visiting a cyber cafe or school office.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FIND SUPPORT (Interactive Questionnaire) -->
+  <section id="find-support" class="py-14 sm:py-16 border-b border-slate-200/80 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600" data-en="Interactive Matcher" data-hi="इंटरैक्टिव खोजक">Interactive Matcher</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-en="Find Support That Fits You" data-hi="अपने लिए सही सहायता खोजें">Find Support That Fits You</h2>
+        <p class="text-sm text-slate-600 mt-1" data-en="Answer 3 quick questions below to filter scholarships and schemes relevant to your profile." data-hi="अपनी प्रोफ़ाइल के अनुसार छात्रवृत्तियां देखने के लिए नीचे 3 छोटे सवालों के जवाब दें।">Answer 3 quick questions below to filter scholarships and schemes relevant to your profile.</p>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Q1 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-en="1. Current Education Level" data-hi="1. वर्तमान पढ़ाई का स्तर">1. Current Education Level</label>
+            <select id="qStage" onchange="runMatcher()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="all">All Levels / सभी स्तर</option>
+              <option value="school">Class 1 to 10 (Pre-Matric)</option>
+              <option value="senior">Class 11 & 12 (Post-Matric)</option>
+              <option value="college">College / Diploma / ITI / UG</option>
+            </select>
+          </div>
+          <!-- Q2 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-en="2. Category / Background" data-hi="2. वर्ग / श्रेणी">2. Category / Background</label>
+            <select id="qCategory" onchange="runMatcher()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="all">All Categories / सभी वर्ग</option>
+              <option value="scstobc">SC / ST / OBC / EBC</option>
+              <option value="minority">Minority Communities</option>
+              <option value="girl">Girl Student</option>
+              <option value="general">General / EWS / Merit</option>
+            </select>
+          </div>
+          <!-- Q3 -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-en="3. Annual Family Income" data-hi="3. वार्षिक पारिवारिक आय">3. Annual Family Income</label>
+            <select id="qIncome" onchange="runMatcher()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="all">Any Income / कोई भी आय</option>
+              <option value="low">Below ₹2.5 Lakh / year</option>
+              <option value="mid">₹2.5 Lakh – ₹8 Lakh / year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Matcher Output Box -->
+        <div id="matcherResult" class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full" id="matchCount">Showing all 6 recommended schemes</span>
+            <button onclick="resetMatcher()" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline" data-en="Reset filters" data-hi="फ़िल्टर रीसेट करें">Reset filters</button>
+          </div>
+          <div id="matchedList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SCHOLARSHIPS DIRECTORY -->
+  <section id="scholarships" class="py-14 sm:py-16 border-b border-slate-200/80 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600" data-en="Verified Scheme Directory" data-hi="सत्यापित योजना निर्देशिका">Verified Scheme Directory</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-en="Major Scholarships & Free Portals" data-hi="प्रमुख छात्रवृत्तियां और निःशुल्क पोर्टल">Major Scholarships & Free Portals</h2>
+        </div>
+        <!-- Search Input -->
+        <div class="w-full sm:w-72">
+          <input id="searchInput" type="text" oninput="renderDirectory()" placeholder="Search scheme, class, category..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2 mb-6" id="filterPills">
+        <button onclick="setPillFilter('all', this)" class="tab-active px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 transition">All</button>
+        <button onclick="setPillFilter('school', this)" class="bg-white text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 hover:bg-slate-100 transition">School (Class 1–12)</button>
+        <button onclick="setPillFilter('college', this)" class="bg-white text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 hover:bg-slate-100 transition">College / Technical</button>
+        <button onclick="setPillFilter('girl', this)" class="bg-white text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 hover:bg-slate-100 transition">Girl Child</button>
+        <button onclick="setPillFilter('free', this)" class="bg-white text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 hover:bg-slate-100 transition">Free Learning & Exams</button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="schemeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: EDUCATION GUIDE (Application Steps & Document Checklist) -->
+  <section id="education-guide" class="py-14 sm:py-16 border-b border-slate-200/80 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600" data-en="Step-by-Step Application Guide" data-hi="चरण-दर-चरण आवेदन गाइड">Step-by-Step Application Guide</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-en="How to Apply Without Getting Rejected" data-hi="बिना रिजेक्ट हुए आवेदन कैसे करें">How to Apply Without Getting Rejected</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Steps -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm" data-en="Complete OTR (One-Time Registration) on NSP" data-hi="NSP पर OTR (वन-टाइम रजिस्ट्रेशन) पूरा करें">Complete OTR (One-Time Registration) on NSP</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-en="Visit scholarships.gov.in and generate your 14-digit OTR number using Aadhaar face-authentication or mobile OTP." data-hi="scholarships.gov.in पर जाएं और आधार या मोबाइल OTP से अपना 14-अंकों का OTR नंबर बनाएं।">Visit scholarships.gov.in and generate your 14-digit OTR number using Aadhaar face-authentication or mobile OTP.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm" data-en="Seed Aadhaar with Bank Account (NPCI DBT)" data-hi="बैंक खाते को आधार से लिंक (NPCI DBT) कराएं">Seed Aadhaar with Bank Account (NPCI DBT)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-en="Scholarship money is sent directly via Aadhaar-based DBT. Ask your bank branch to enable 'NPCI Aadhaar Mapping' on the student's account." data-hi="छात्रवृत्ति का पैसा सीधे आधार DBT से आता है। अपनी बैंक शाखा में जाकर छात्र के खाते में 'NPCI आधार मैपिंग' चालू कराएं।">Scholarship money is sent directly via Aadhaar-based DBT. Ask your bank branch to enable 'NPCI Aadhaar Mapping' on the student's account.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm" data-en="Match Name & Date of Birth Across All Papers" data-hi="सभी कागजों में नाम और जन्मतिथि एक जैसी रखें">Match Name & Date of Birth Across All Papers</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-en="Ensure the spelling of the student's name and DOB on Aadhaar, previous marksheet, and bank passbook are identical." data-hi="सुनिश्चित करें कि आधार, पिछली मार्कशीट और बैंक पासबुक में छात्र का नाम और जन्मतिथि बिल्कुल समान हो।">Ensure the spelling of the student's name and DOB on Aadhaar, previous marksheet, and bank passbook are identical.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm" data-en="Submit Bonafide Verification at School / College" data-hi="स्कूल / कॉलेज से बोनाफाइड सत्यापन कराएं">Submit Bonafide Verification at School / College</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-en="After submitting online, print the form and hand it to your school or college nodal officer before the institute verification deadline." data-hi="ऑनलाइन आवेदन के बाद फॉर्म का प्रिंट निकालें और अंतिम तिथि से पहले अपने स्कूल या कॉलेज के नोडल अधिकारी से सत्यापित कराएं।">After submitting online, print the form and hand it to your school or college nodal officer before the institute verification deadline.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Document Readiness Checklist -->
+        <div class="lg:col-span-5 bg-amber-50/70 border border-amber-200 rounded-2xl p-5 sm:p-6">
+          <h3 class="font-extrabold text-slate-900 text-base" data-en="Document Readiness Checklist" data-hi="आवश्यक दस्तावेज़ चेकलिस्ट">Document Readiness Checklist</h3>
+          <p class="text-xs text-slate-600 mt-1 mb-4" data-en="Tick the documents you already have ready (saved on your device):" data-hi="जो दस्तावेज़ आपके पास तैयार हैं उन पर टिक करें:">Tick the documents you already have ready (saved on your device):</p>
+          <div id="docChecklist" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PARENT'S CORNER -->
+  <section id="parents-corner" class="py-14 sm:py-16 border-b border-slate-200/80 bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400" data-en="Parent's Corner" data-hi="अभिभावक कोना">Parent's Corner</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-en="Important Guidance for Parents & Guardians" data-hi="माता-पिता और अभिभावकों के लिए ज़रूरी जानकारी">Important Guidance for Parents & Guardians</h2>
+        <p class="text-sm text-slate-300 mt-2" data-en="Simple steps families can take today so their children never miss financial support." data-hi="कुछ आसान कदम जो परिवार आज ही उठा सकते हैं ताकि बच्चों की पढ़ाई में आर्थिक रुकावट न आए।">Simple steps families can take today so their children never miss financial support.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5">
+          <h3 class="font-bold text-amber-400 text-sm" data-en="Renew Income Certificate on Time" data-hi="आय प्रमाण पत्र समय पर बनवाएं">Renew Income Certificate on Time</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-en="Most state income certificates are valid for 1 to 3 years. Apply at your local Tehsil / e-District center 1 month before scholarship season opens." data-hi="अधिकांश राज्यों में आय प्रमाण पत्र 1 से 3 साल तक वैध रहता है। छात्रवृत्ति शुरू होने से 1 महीने पहले ई-डिस्ट्रिक्ट केंद्र से इसे अपडेट कराएं।">Most state income certificates are valid for 1 to 3 years. Apply at your local Tehsil / e-District center 1 month before scholarship season opens.</p>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5">
+          <h3 class="font-bold text-emerald-400 text-sm" data-en="Never Pay Agents or Middlemen" data-hi="किसी एजेंट या बिचौलिए को पैसे न दें">Never Pay Agents or Middlemen</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-en="Government scholarship applications are completely free. Only pay standard nominal printing/scanning charges at a Common Service Centre (CSC)." data-hi="सरकारी छात्रवृत्ति आवेदन पूरी तरह निःशुल्क हैं। कॉमन सर्विस सेंटर (CSC) पर केवल सामान्य प्रिंटिंग/स्कैनिंग शुल्क ही दें।">Government scholarship applications are completely free. Only pay standard nominal printing/scanning charges at a Common Service Centre (CSC).</p>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5">
+          <h3 class="font-bold text-sky-400 text-sm" data-en="Keep Student's Own Bank Account Active" data-hi="छात्र का अपना बैंक खाता सक्रिय रखें">Keep Student's Own Bank Account Active</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed" data-en="For Class 9 and above, open a zero-balance student savings account in the student's own name and do at least 1 transaction every 6 months." data-hi="कक्षा 9 और उससे ऊपर के छात्रों के लिए छात्र के अपने नाम से ज़ीरो-बैलेंस खाता खुलवाएं और हर 6 महीने में कम से कम 1 लेनदेन करें।">For Class 9 and above, open a zero-balance student savings account in the student's own name and do at least 1 transaction every 6 months.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: FAQs -->
+  <section id="faqs" class="py-14 sm:py-16 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600" data-en="Common Questions" data-hi="सामान्य प्रश्न">Common Questions</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-en="Frequently Asked Questions" data-hi="अक्सर पूछे जाने वाले सवाल">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 open:shadow-sm">
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer flex justify-between items-center">
+            <span data-en="Can I apply for more than one government scholarship at the same time?" data-hi="क्या मैं एक साथ एक से अधिक सरकारी छात्रवृत्ति के लिए आवेदन कर सकता हूँ?">Can I apply for more than one government scholarship at the same time?</span>
+            <span class="text-slate-400 group-open:rotate-45 transition text-lg">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed" data-en="Usually, a student can receive only ONE central or state government scholarship per academic year. However, you can still use free learning portals (like DIKSHA or SWAYAM) alongside any scholarship." data-hi="आमतौर पर एक छात्र एक शैक्षणिक वर्ष में केवल एक ही केंद्रीय या राज्य सरकारी छात्रवृत्ति का लाभ ले सकता है। हालांकि, आप किसी भी छात्रवृत्ति के साथ निःशुल्क शिक्षण पोर्टल (जैसे DIKSHA या SWAYAM) का उपयोग कर सकते हैं।">Usually, a student can receive only ONE central or state government scholarship per academic year. However, you can still use free learning portals (like DIKSHA or SWAYAM) alongside any scholarship.</p>
+        </details>
+
+        <details class="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 open:shadow-sm">
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer flex justify-between items-center">
+            <span data-en="What if my school is not listed on the National Scholarship Portal (NSP)?" data-hi="यदि मेरा स्कूल नेशनल स्कॉलरशिप पोर्टल (NSP) पर सूचीबद्ध नहीं है तो क्या करें?">What if my school is not listed on the National Scholarship Portal (NSP)?</span>
+            <span class="text-slate-400 group-open:rotate-45 transition text-lg">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed" data-en="Ask your school principal or clerk for the school's AISHE / UDISE+ code and request them to complete KYC registration on NSP through the District Nodal Officer." data-hi="अपने स्कूल के प्रधानाचार्य या क्लर्क से स्कूल का AISHE / UDISE+ कोड पूछें और जिला नोडल अधिकारी के माध्यम से NSP पर KYC पंजीकरण पूरा करने का अनुरोध करें।">Ask your school principal or clerk for the school's AISHE / UDISE+ code and request them to complete KYC registration on NSP through the District Nodal Officer.</p>
+        </details>
+
+        <details class="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 open:shadow-sm">
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer flex justify-between items-center">
+            <span data-en="Does Paath Marg collect my personal details or submit forms for me?" data-hi="क्या पाठ मार्ग मेरा व्यक्तिगत विवरण लेता है या मेरे लिए फॉर्म भरता है?">Does Paath Marg collect my personal details or submit forms for me?</span>
+            <span class="text-slate-400 group-open:rotate-45 transition text-lg">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed" data-en="No. Paath Marg is an independent student outreach information guide. It stores nothing on any server and redirects you directly to official government portals." data-hi="नहीं। पाठ मार्ग एक स्वतंत्र छात्र आउटरीच सूचना मार्गदर्शिका है। यह किसी भी सर्वर पर कोई डेटा संग्रहीत नहीं करता और आपको सीधे आधिकारिक सरकारी पोर्टल पर ले जाता है।">No. Paath Marg is an independent student outreach information guide. It stores nothing on any server and redirects you directly to official government portals.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+      <p class="font-extrabold text-slate-900 text-sm" data-en="Paath Marg (पाठ मार्ग) — Student Outreach Initiative" data-hi="पाठ मार्ग (Paath Marg) — छात्र आउटरीच पहल">Paath Marg (पाठ मार्ग) — Student Outreach Initiative</p>
+      <p class="text-xs text-slate-500 mt-1.5 leading-relaxed" data-en="Disclaimer: This is an independent student-created educational guide, not an official government website. Always verify deadlines, eligibility criteria, and guidelines on official .gov.in portals." data-hi="अस्वीकरण: यह छात्रों द्वारा बनाई गई एक स्वतंत्र शैक्षणिक मार्गदर्शिका है, आधिकारिक सरकारी वेबसाइट नहीं। हमेशा आधिकारिक .gov.in पोर्टल पर अंतिम तिथि और पात्रता की पुष्टि करें।">
+        Disclaimer: This is an independent student-created educational guide, not an official government website. Always verify deadlines, eligibility criteria, and guidelines on official .gov.in portals.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Documents Modal -->
+  <div id="docModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="modalTitle" class="font-extrabold text-slate-900 text-base">Required Documents</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <ul id="modalDocs" class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5"></ul>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Close</button>
+        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">Open Official Portal ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    let currentPill = 'all';
+
+    const schemes = [
+      {
+        id: 'nsp-pre',
+        title: 'Pre-Matric Scholarships (SC / ST / OBC / Minority)',
+        titleHi: 'प्री-मैट्रिक छात्रवृत्ति (SC / ST / OBC / अल्पसंख्यक)',
+        stage: 'school',
+        category: 'scstobc',
+        income: 'low',
+        pill: 'school',
+        benefit: 'Annual maintenance allowance & book grant for Class 1–10 students.',
+        benefitHi: 'कक्षा 1 से 10 के छात्रों के लिए वार्षिक भत्ता और पुस्तक अनुदान।',
+        eligibility: 'Family income below ₹2.5 Lakh/year; min 50% in previous exam.',
+        docs: ['Student Aadhaar Card', 'Family Income Certificate', 'Caste / Community Certificate', 'Previous Year Marksheet', 'Aadhaar-linked Bank Passbook'],
+        url: 'https://scholarships.gov.in/'
+      },
+      {
+        id: 'nmms',
+        title: 'National Means-cum-Merit Scholarship (NMMS)',
+        titleHi: 'नेशनल मीन्स-कम-मेरिट स्कॉलरशिप (NMMS)',
+        stage: 'school',
+        category: 'general',
+        income: 'low',
+        pill: 'school',
+        benefit: '₹12,000 per year (₹1,000/month) from Class 9 to Class 12.',
+        benefitHi: 'कक्षा 9 से 12 तक ₹12,000 प्रति वर्ष (₹1,000 प्रति माह)।',
+        eligibility: 'Class 8 students in Govt/Aided schools; parental income ≤ ₹3.5 Lakh/year.',
+        docs: ['Class 7 & 8 Marksheets (min 55%)', 'Income Certificate (≤ ₹3.5L)', 'School Bonafide Certificate', 'Aadhaar Card & Bank Account'],
+        url: 'https://scholarships.gov.in/'
+      },
+      {
+        id: 'nsp-post',
+        title: 'Post-Matric Scholarship for Higher Studies',
+        titleHi: 'उच्च शिक्षा के लिए पोस्ट-मैट्रिक छात्रवृत्ति',
+        stage: 'college',
+        category: 'scstobc',
+        income: 'low',
+        pill: 'college',
+        benefit: 'Full tuition fee reimbursement + monthly maintenance allowance.',
+        benefitHi: 'पूरी ट्यूशन फीस की वापसी + मासिक रखरखाव भत्ता।',
+        eligibility: 'Class 11, 12, ITI, Diploma, BA/BSc/BCom/BTech students from eligible categories.',
+        docs: ['Class 10/12 Marksheet', 'Current Year Fee Receipt', 'Income & Caste Certificate', 'Institute Bonafide Form', 'NPCI-linked Bank Passbook'],
+        url: 'https://scholarships.gov.in/'
+      },
+      {
+        id: 'pragati',
+        title: 'AICTE Pragati Scholarship for Girl Students',
+        titleHi: 'छात्राओं के लिए AICTE प्रगति छात्रवृत्ति',
+        stage: 'college',
+        category: 'girl',
+        income: 'mid',
+        pill: 'girl',
+        benefit: '₹50,000 per year for technical degree or diploma education.',
+        benefitHi: 'तकनीकी डिग्री या डिप्लोमा पढ़ाई के लिए ₹50,000 प्रति वर्ष।',
+        eligibility: 'Up to 2 girl children per family admitted to AICTE-approved Degree/Diploma; income < ₹8 Lakh.',
+        docs: ['10th & 12th Marksheets', 'Admission Letter to AICTE College', 'Annual Family Income Certificate (< ₹8L)', 'Aadhaar Card & Bank Passbook'],
+        url: 'https://www.aicte-india.org/schemes/students-development-schemes'
+      },
+      {
+        id: 'csss',
+        title: 'PM-USP Central Sector Scheme (College & University)',
+        titleHi: 'PM-USP सेंट्रल सेक्टर कॉलेज छात्रवृत्ति',
+        stage: 'college',
+        category: 'general',
+        income: 'mid',
+        pill: 'college',
+        benefit: '₹12,000/year for first 3 years of UG; ₹20,000/year in 4th/5th year & PG.',
+        benefitHi: 'स्नातक के पहले 3 वर्षों के लिए ₹12,000/वर्ष; चौथे/पांचवें वर्ष और PG में ₹20,000/वर्ष।',
+        eligibility: 'Above 80th percentile in Class 12 board exams; family income < ₹4.5 Lakh/year.',
+        docs: ['Class 12 Board Marksheet', 'College Admission Proof', 'Income Certificate (< ₹4.5L)', 'Aadhaar-seeded Bank Account'],
+        url: 'https://scholarships.gov.in/'
+      },
+      {
+        id: 'diksha-swayam',
+        title: 'DIKSHA & SWAYAM Free Digital Courses & NCERT Books',
+        titleHi: 'DIKSHA और SWAYAM निःशुल्क डिजिटल कोर्स और पुस्तकें',
+        stage: 'school',
+        category: 'general',
+        income: 'all',
+        pill: 'free',
+        benefit: '100% free video lectures, NCERT textbooks, and IIT/UGC certification courses.',
+        benefitHi: '100% निःशुल्क वीडियो लेक्चर, NCERT किताबें और प्रमाणपत्र कोर्स।',
+        eligibility: 'Open to all school and college students across India—no income limit.',
+        docs: ['No documents required to learn', 'Mobile number or email ID for optional certificate exam'],
+        url: 'https://diksha.gov.in/'
+      }
+    ];
+
+    const checklistItems = [
+      { id: 'doc1', en: 'Student Aadhaar Card (with updated mobile number)', hi: 'छात्र का आधार कार्ड (अपडेटेड मोबाइल नंबर के साथ)' },
+      { id: 'doc2', en: 'Latest Family Income Certificate (Tehsildar / e-District)', hi: 'नवीनतम पारिवारिक आय प्रमाण पत्र' },
+      { id: 'doc3', en: 'Caste / EWS / Minority Certificate (if applicable)', hi: 'जाति / EWS / अल्पसंख्यक प्रमाण पत्र (यदि लागू हो)' },
+      { id: 'doc4', en: 'Previous Class Marksheet & Current Fee Receipt', hi: 'पिछली कक्षा की मार्कशीट और वर्तमान फीस रसीद' },
+      { id: 'doc5', en: 'Student Bank Passbook (NPCI Aadhaar DBT enabled)', hi: 'छात्र की बैंक पासबुक (NPCI आधार DBT सक्रिय)' },
+      { id: 'doc6', en: 'Passport-size Photo & School/College Bonafide Form', hi: 'पासपोर्ट फोटो और स्कूल/कॉलेज बोनाफाइड फॉर्म' }
+    ];
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.getElementById('langLabel').textContent = currentLang === 'en' ? 'हिंदी में देखें' : 'Switch to English';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(currentLang === 'en' ? 'data-en' : 'data-hi');
+      });
+      renderDirectory();
+      runMatcher();
+      renderChecklist();
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    function setPillFilter(pill, btn) {
+      currentPill = pill;
+      document.querySelectorAll('#filterPills button').forEach(b => {
+        b.classList.remove('tab-active');
+        b.classList.add('bg-white', 'text-slate-700');
+      });
+      btn.classList.add('tab-active');
+      btn.classList.remove('bg-white', 'text-slate-700');
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const grid = document.getElementById('schemeGrid');
+      const filtered = schemes.filter(s => {
+        const matchesPill = currentPill === 'all' || s.pill === currentPill || (currentPill === 'school' && s.stage === 'school');
+        const text = (s.title + ' ' + s.titleHi + ' ' + s.benefit + ' ' + s.eligibility).toLowerCase();
+        return matchesPill && text.includes(query);
+      });
+
+      grid.innerHTML = filtered.map(s => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm hover:border-slate-300 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-amber-100 text-amber-900">${s.pill}</span>
+              <span class="text-[11px] font-semibold text-emerald-700">Official .gov.in</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-base leading-snug">${currentLang === 'en' ? s.title : s.titleHi}</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${currentLang === 'en' ? s.benefit : s.benefitHi}</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">${currentLang === 'en' ? 'Eligibility:' : 'पात्रता:'}</strong> ${s.eligibility}
+            </div>
+          </div>
+          <div class="mt-5 flex items-center gap-2">
+            <button onclick="openModal('${s.id}')" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50 transition">
+              ${currentLang === 'en' ? 'Documents Needed' : 'आवश्यक दस्तावेज़'}
+            </button>
+            <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+              ${currentLang === 'en' ? 'Apply ↗' : 'आवेदन ↗'}
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function runMatcher() {
+      const stage = document.getElementById('qStage').value;
+      const cat = document.getElementById('qCategory').value;
+      const inc = document.getElementById('qIncome').value;
+
+      const matched = schemes.filter(s => {
+        const okStage = stage === 'all' || s.stage === stage || (stage === 'senior' && (s.stage === 'school' || s.stage === 'college'));
+        const okCat = cat === 'all' || s.category === cat || s.category === 'general';
+        const okInc = inc === 'all' || s.income === inc || s.income === 'all' || (inc === 'low' && s.income === 'mid');
+        return okStage && okCat && okInc;
+      });
+
+      document.getElementById('matchCount').textContent = currentLang === 'en'
+        ? `Found ${matched.length} matching scheme(s)`
+        : `${matched.length} उपयुक्त योजनाएं मिलीं`;
+
+      document.getElementById('matchedList').innerHTML = matched.map(s => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div>
+            <p class="font-bold text-slate-900 text-xs sm:text-sm">${currentLang === 'en' ? s.title : s.titleHi}</p>
+            <p class="text-xs text-slate-600">${currentLang === 'en' ? s.benefit : s.benefitHi}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openModal('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Docs</button>
+            <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">Portal ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetMatcher() {
+      document.getElementById('qStage').value = 'all';
+      document.getElementById('qCategory').value = 'all';
+      document.getElementById('qIncome').value = 'all';
+      runMatcher();
+    }
+
+    function renderChecklist() {
+      const saved = JSON.parse(localStorage.getItem('paathmarg_docs') || '{}');
+      const container = document.getElementById('docChecklist');
+      container.innerHTML = checklistItems.map(item => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-amber-200/80 cursor-pointer hover:bg-amber-50/50">
+          <input type="checkbox" ${saved[item.id] ? 'checked' : ''} onchange="toggleDoc('${item.id}', this.checked)" class="mt-0.5 rounded text-slate-900 focus:ring-slate-900" />
+          <span class="text-xs font-medium text-slate-800 ${saved[item.id] ? 'line-through text-slate-400' : ''}">
+            ${currentLang === 'en' ? item.en : item.hi}
+          </span>
+        </label>
+      `).join('');
+    }
+
+    function toggleDoc(id, checked) {
+      const saved = JSON.parse(localStorage.getItem('paathmarg_docs') || '{}');
+      saved[id] = checked;
+      localStorage.setItem('paathmarg_docs', JSON.stringify(saved));
+      renderChecklist();
+    }
+
+    function openModal(id) {
+      const s = schemes.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('modalTitle').textContent = currentLang === 'en' ? s.title : s.titleHi;
+      document.getElementById('modalDocs').innerHTML = s.docs.map(d => `<li>${d}</li>`).join('');
+      document.getElementById('modalLink').href = s.url;
+      document.getElementById('docModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('docModal').classList.add('hidden');
+    }
+
+    // Initialize
+    renderDirectory();
+    runMatcher();
+    renderChecklist();
+  </script>
+</body>
+</html>
