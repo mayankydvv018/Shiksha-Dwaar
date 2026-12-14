@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiksha Dwaar | Education Support Finder</title>
+<style>
+:root{--navy:#142b4a;--teal:#087f78;--saffron:#e9a23b;--cream:#fbf8f0;--ink:#203047;--muted:#64748b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),#1b5264);color:white;padding:22px max(5vw,20px) 58px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:auto}
+.brand{font-size:1.35rem;font-weight:800;letter-spacing:.2px}.brand span{color:#ffd18a}
+button,.btn{border:0;border-radius:999px;padding:10px 17px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.lang{background:white;color:var(--navy)}.hero{max-width:1100px;margin:48px auto 0}.eyebrow{color:#ffd18a;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;max-width:760px;margin:12px 0}.hero p{max-width:650px;color:#e3edf3;font-size:1.1rem}
+main{max-width:1100px;margin:-26px auto 50px;padding:0 18px}.panel{background:white;border-radius:22px;padding:26px;box-shadow:0 12px 35px #142b4a12;margin-bottom:22px}
+h2{color:var(--navy);margin:0 0 12px;font-size:1.55rem}.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+label{font-weight:700;display:block;margin-bottom:7px}select,input{width:100%;padding:12px;border:1px solid #d5dee8;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+.primary{background:var(--teal);color:white;margin-top:18px}.result{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#eaf6f3;border-left:5px solid var(--teal)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}.card{border:1px solid #e2e8f0;border-radius:16px;padding:18px;background:#fff}.tag{display:inline-block;background:#fff2db;color:#79500c;border-radius:30px;padding:3px 10px;font-size:.78rem;font-weight:800}
+.card h3{margin:10px 0 5px;color:var(--navy)}.card p{color:var(--muted);margin:5px 0 12px}.card a{color:var(--teal);font-weight:800;text-decoration:none}
+.notice{background:#fff7e8;border-left:5px solid var(--saffron);padding:15px 18px;border-radius:12px;color:#684b1d}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){header{padding-bottom:48px}.hero{margin-top:35px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">Shiksha <span>Dwaar</span></div><button class="lang" id="langBtn" onclick="toggleLang()">हिन्दी</button></nav>
+<section class="hero"><div class="eyebrow" data-en="Education information, made easier" data-hi="शिक्षा से जुड़ी जानकारी, अब आसान">Education information, made easier</div>
+<h1 data-en="Find the right education support." data-hi="शिक्षा के लिए सही सहायता खोजें।">Find the right education support.</h1>
+<p data-en="Explore education schemes and official portals. Answer a few simple questions to discover where you may find relevant information." data-hi="शिक्षा योजनाओं और सरकारी पोर्टल की जानकारी देखें। कुछ आसान सवालों के जवाब देकर संबंधित जानकारी खोजें।">Explore education schemes and official portals. Answer a few simple questions to discover where you may find relevant information.</p></section>
+</header>
+<main>
+<section class="panel">
+<h2 data-en="Education Support Finder" data-hi="शिक्षा सहायता खोजें">Education Support Finder</h2>
+<p class="sub" data-en="This short finder gives general starting points. It does not check or guarantee eligibility." data-hi="यह टूल केवल सामान्य जानकारी देता है। यह पात्रता की पुष्टि या गारंटी नहीं करता।">This short finder gives general starting points. It does not check or guarantee eligibility.</p>
+<div class="grid">
+<div><label for="level" data-en="Current education level" data-hi="वर्तमान शिक्षा स्तर">Current education level</label><select id="level"><option value="school">School (Class 1–12)</option><option value="college">College / University</option><option value="other">Other / Not currently studying</option></select></div>
+<div><label for="place" data-en="Where do you study/live?" data-hi="आप कहाँ पढ़ते/रहते हैं?">Where do you study/live?</label><select id="place"><option value="delhi">Delhi</option><option value="other">Other state / Not sure</option></select></div>
+<div><label for="need" data-en="What information are you looking for?" data-hi="आपको किस तरह की जानकारी चाहिए?">What information are you looking for?</label><select id="need"><option value="scholarship">Scholarships / financial support</option><option value="school">School-related support</option><option value="meals">Nutrition / school meals</option><option value="general">General education information</option></select></div>
+</div>
+<button class="primary" onclick="findSupport()" data-en="Show helpful starting points" data-hi="संबंधित जानकारी दिखाएँ">Show helpful starting points</button>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+<section class="panel"><h2 data-en="Useful schemes & official portals" data-hi="उपयोगी योजनाएँ और सरकारी पोर्टल">Useful schemes & official portals</h2>
+<p class="sub" data-en="Use official websites to confirm current application dates, rules and eligibility." data-hi="आवेदन की तारीख, नियम और पात्रता की पुष्टि आधिकारिक वेबसाइट पर करें।">Use official websites to confirm current application dates, rules and eligibility.</p>
+<div class="cards">
+<article class="card"><span class="tag">School</span><h3>National Means-cum-Merit Scholarship (NMMS)</h3><p data-en="Information about a scholarship pathway for eligible students at the school level." data-hi="स्कूल स्तर के पात्र विद्यार्थियों के लिए छात्रवृत्ति संबंधी जानकारी।">Information about a scholarship pathway for eligible students at the school level.</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal ↗</a></article>
+<article class="card"><span class="tag">School</span><h3>Delhi Education Department</h3><p data-en="Check official Delhi school notices and student-support information." data-hi="दिल्ली के स्कूलों की आधिकारिक सूचनाएँ और विद्यार्थी सहायता जानकारी देखें।">Check official Delhi school notices and student-support information.</p><a href="https://www.edudel.nic.in/" target="_blank" rel="noopener">Visit portal ↗</a></article>
+<article class="card"><span class="tag">School / College</span><h3>National Scholarship Portal</h3><p data-en="A government portal listing scholarship schemes and application services." data-hi="छात्रवृत्ति योजनाओं और आवेदन सेवाओं के लिए सरकारी पोर्टल।">A government portal listing scholarship schemes and application services.</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">Visit portal ↗</a></article>
+<article class="card"><span class="tag">Delhi</span><h3>Delhi e-District</h3><p data-en="Official Delhi government services and certificate-related information." data-hi="दिल्ली सरकार की सेवाओं और प्रमाणपत्र संबंधी जानकारी के लिए।">Official Delhi government services and certificate-related information.</p><a href="https://edistrict.delhigovt.nic.in/" target="_blank" rel="noopener">Visit portal ↗</a></article>
+<article class="card"><span class="tag">Nutrition</span><h3>PM POSHAN</h3><p data-en="Official information about the school meal programme." data-hi="स्कूल भोजन कार्यक्रम की आधिकारिक जानकारी।">Official information about the school meal programme.</p><a href="https://pmposhan.education.gov.in/" target="_blank" rel="noopener">Visit portal ↗</a></article>
+<article class="card"><span class="tag">Higher education</span><h3>PM-USP Central Sector Scheme</h3><p data-en="Check the official scholarship portal for current higher-education scholarship notices." data-hi="उच्च शिक्षा छात्रवृत्ति की वर्तमान सूचनाओं के लिए आधिकारिक पोर्टल देखें।">Check the official scholarship portal for current higher-education scholarship notices.</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal ↗</a></article>
+</div></section>
+<div class="notice"><strong data-en="Important note" data-hi="महत्वपूर्ण सूचना">Important note</strong><br><span data-en="Shiksha Dwaar is an independent student-created information project. It is not affiliated with or endorsed by any government department. Scheme details can change. Always verify eligibility, documents, deadlines and application steps on the linked official portal. Never share Aadhaar numbers, OTPs, passwords or personal documents through this website." data-hi="Shiksha Dwaar विद्यार्थियों द्वारा बनाया गया एक स्वतंत्र सूचना प्रोजेक्ट है। यह किसी सरकारी विभाग से जुड़ा या अनुमोदित नहीं है। योजनाओं की जानकारी बदल सकती है। पात्रता, दस्तावेज़, अंतिम तिथि और आवेदन प्रक्रिया आधिकारिक पोर्टल पर ही जाँचें। इस वेबसाइट पर आधार नंबर, OTP, पासवर्ड या निजी दस्तावेज़ साझा न करें।">Shiksha Dwaar is an independent student-created information project. It is not affiliated with or endorsed by any government department. Scheme details can change. Always verify eligibility, documents, deadlines and application steps on the linked official portal. Never share Aadhaar numbers, OTPs, passwords or personal documents through this website.</span></div>
+</main>
+<footer>Shiksha Dwaar · An independent education-information initiative</footer>
+<script>
+let hindi=false;
+function toggleLang(){hindi=!hindi;document.documentElement.lang=hindi?'hi':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[hindi?'hi':'en']);document.getElementById('langBtn').textContent=hindi?'English':'हिन्दी';}
+function findSupport(){
+ const level=document.getElementById('level').value, place=document.getElementById('place').value, need=document.getElementById('need').value;
+ let links=[];
+ if(need==='meals'||need==='school') links.push(['PM POSHAN','https://pmposhan.education.gov.in/']);
+ if(need==='scholarship'||level==='college'||level==='school') links.push(['National Scholarship Portal','https://scholarships.gov.in/']);
+ if(place==='delhi') links.push(['Delhi Education Department','https://www.edudel.nic.in/']);
+ if(place==='delhi') links.push(['Delhi e-District','https://edistrict.delhigovt.nic.in/']);
+ if(!links.length) links.push(['Ministry of Education','https://www.education.gov.in/']);
+ const intro=hindi?'आपके जवाबों के आधार पर इन आधिकारिक पोर्टल से शुरुआत करें:':'Based on your answers, these official portals are useful starting points:';
+ const caution=hindi?' आवेदन से पहले नवीनतम नियम और पात्रता जाँचें।':' Check the latest rules and eligibility before applying.';
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').innerHTML='<strong>'+intro+'</strong><ul>'+links.map(x=>'<li><a target="_blank" rel="noopener" href="'+x[1]+'">'+x[0]+' ↗</a></li>').join('')+'</ul>'+caution;
+}
+</script>
+</body></html>
